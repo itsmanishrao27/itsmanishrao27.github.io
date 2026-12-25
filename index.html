@@ -48,7 +48,7 @@ img{display:block}
 #enterHint{padding-top:8px;text-align:center;font-size:14px;font-weight:600;color:var(--dim)}
 
 /* ---------- Portfolio ---------- */
-#portfolio{display:none;min-height:100vh}
+#portfolio{display:block;min-height:100vh}
 header{position:sticky;top:0;z-index:20;border-bottom:1px solid var(--border);background:rgba(18,27,42,.9);backdrop-filter:blur(10px);padding-top:env(safe-area-inset-top)}
 header .in{max-width:1024px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 16px}
 header img{height:40px;width:40px;border-radius:50%;border:2px solid var(--accent-2);object-fit:cover}
@@ -140,28 +140,6 @@ footer .small{margin-top:4px;font-size:14px;color:var(--dim)}
 </head>
 <body>
 
-<!-- ===== Intro: face reveal ===== -->
-<div id="intro">
-  <div class="line" aria-hidden="true"></div>
-  <div class="top"><button type="button" id="skipBtn">Skip</button></div>
-  <main>
-    <h1 class="font-display animate-pop-in">Manish&rsquo;s Portfolio 🎬</h1>
-    <button type="button" id="hintBtn" class="animate-pop-in" aria-label="Face reveal karo">👆 Touch &amp; drag karke face reveal karo</button>
-    <div id="card" class="animate-floaty" role="img" aria-label="Manish Yadav ki photo — drag karke chehra reveal karo">
-      <img class="dark" src="portrait.jpg" alt="" draggable="false">
-      <div class="shade" aria-hidden="true"></div>
-      <p class="q font-display" id="qMark" aria-hidden="true">?</p>
-      <img class="sharp" id="sharpImg" src="portrait.jpg" alt="" draggable="false">
-      <div class="ring" id="ring" aria-hidden="true"></div>
-      <p class="tag">Reel Creator • Actor</p>
-    </div>
-    <div id="enterWrap">
-      <button type="button" id="enterBtn" class="grad animate-pop-in">Enter my portfolio →</button>
-      <p id="enterHint">Photo par ungli ghumao, chehra dikhega 👀</p>
-    </div>
-  </main>
-</div>
-
 <!-- ===== Portfolio ===== -->
 <div id="portfolio">
   <header>
@@ -198,7 +176,7 @@ footer .small{margin-top:4px;font-size:14px;color:var(--dim)}
       </div>
       <div class="hero-photo">
         <div class="glow" aria-hidden="true"></div>
-        <img src="classic.jpg" alt="Manish Yadav pink shirt mein mall mein khade hue, haath bandhe hue">
+        <img src="dp.jpg" alt="Manish Yadav">
         <p class="badge">Rao Sahab 😎🤍🧡</p>
       </div>
     </section>
@@ -307,70 +285,6 @@ footer .small{margin-top:4px;font-size:14px;color:var(--dim)}
   </main>
 </div>
 
-<script>
-(function(){
-  var card=document.getElementById('card'),
-      sharp=document.getElementById('sharpImg'),
-      ring=document.getElementById('ring'),
-      qMark=document.getElementById('qMark'),
-      hintBtn=document.getElementById('hintBtn'),
-      enterBtn=document.getElementById('enterBtn'),
-      enterHint=document.getElementById('enterHint'),
-      revealed=false, dragStart=null;
-
-  function reveal(){
-    if(revealed) return;
-    revealed=true;
-    sharp.style.clipPath='circle(150% at 50% 42%)';
-    ring.style.display='none';
-    qMark.style.display='none';
-    hintBtn.textContent='Ye main hun, Manish Yadav 😎🤍🧡';
-    enterHint.style.display='none';
-    enterBtn.style.display='block';
-  }
-  function updatePos(e){
-    var rect=card.getBoundingClientRect();
-    var x=Math.max(0,Math.min(100,((e.clientX-rect.left)/rect.width)*100));
-    var y=Math.max(0,Math.min(100,((e.clientY-rect.top)/rect.height)*100));
-    if(!revealed){
-      sharp.style.clipPath='circle(92px at '+x+'% '+y+'%)';
-      ring.style.display='block';
-      ring.style.left=x+'%';
-      ring.style.top=y+'%';
-    }
-    if(dragStart){
-      var dx=e.clientX-dragStart.x, dy=e.clientY-dragStart.y;
-      if(Math.hypot(dx,dy)>36) reveal();
-    }
-  }
-  card.addEventListener('pointerdown',function(e){
-    dragStart={x:e.clientX,y:e.clientY};
-    try{card.setPointerCapture(e.pointerId);}catch(_){}
-    updatePos(e);
-  });
-  card.addEventListener('pointermove',function(e){
-    if(e.buttons>0||e.pointerType==='mouse') updatePos(e);
-  });
-  card.addEventListener('pointerup',function(){dragStart=null;});
-  card.addEventListener('pointerleave',function(){
-    if(!revealed){
-      sharp.style.clipPath='circle(0px at 50% 42%)';
-      ring.style.display='none';
-    }
-  });
-  hintBtn.addEventListener('click',reveal);
-
-  function enter(){
-    document.getElementById('intro').style.display='none';
-    document.getElementById('portfolio').style.display='block';
-    window.scrollTo(0,0);
-  }
-  enterBtn.addEventListener('click',enter);
-  document.getElementById('skipBtn').addEventListener('click',enter);
-  document.getElementById('topBtn').addEventListener('click',function(){
-    window.scrollTo({top:0,behavior:'smooth'});
-  });
-})();
-</script>
+<script>document.getElementById('topBtn').addEventListener('click',function(){window.scrollTo({top:0,behavior:'smooth'});});</script>
 </body>
 </html>
